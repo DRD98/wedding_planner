@@ -6,6 +6,7 @@ from django.conf.urls.static import static
 
 from core.views import invitation_card_view, landing_page
 
+# distill django for static path
 urlpatterns = [
     path("admin/", admin.site.urls),
     distill_path("", landing_page, name="landing_page", distill_func=None),
