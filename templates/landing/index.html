@@ -130,7 +130,11 @@
                             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                             <circle cx="12" cy="10" r="3"></circle>
                         </svg>
-                        <strong>{{ event.venue_name }}</strong> &bull; {{ event.venue_address }}
+                        <strong>{{ event.venue_name }}</strong>
+                    </p>
+                    <br>
+                    <p class="wedding-venue-text">
+                        {{ event.venue_address }}
                     </p>
                 </div>
 
@@ -187,7 +191,75 @@
 </section>
 
 <!-- ================================================================= -->
-<!-- SECTION 2: OUR LOVE STORY                                         -->
+<!-- SECTION 2: FAMILIES                         -->
+<!-- ================================================================= -->
+<section class="section-container venues-section" id="families">
+    <div class="section-header">
+        <span class="section-subtitle">Meet Our Amazing</span>
+        <h2 class="section-title">Family</h2>
+        <div class="title-ornament">
+            <span class="ornament-line"></span>
+            <span class="ornament-heart">❦</span>
+            <span class="ornament-line"></span>
+        </div>
+        <p class="section-desc">The families who shaped our journey and make this beautiful beginning even more special.</p>
+    </div>
+
+    <div class="venues-dual-grid">
+        {% for fam in families %}
+        <div class="event-venue-card">
+            <div class="event-card-header">
+                <span class="event-badge">{{ fam.badge }}</span>
+                <div class="timeline-media family-media">
+                    <div class="card-gold-trim"></div>
+                    <img src="{% static fam.image %}" alt="{{ fam.badge }}" class="timeline-image" loading="lazy">
+                </div>
+            </div>
+
+            <div class="locations-pair-container">
+                <div class="location-subcard church-subcard">
+                    <div class="location-subcard-header">
+                        <div class="location-role-group">
+                            <h4 class="location-name">{{ fam.fam_name }}</h4>
+                        </div>
+                    </div>
+                    <div class="location-meta">
+                        <p class="location-time">
+                            <!-- <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg> -->
+                            <span>{{ fam.father }}</span>
+                        </p>
+                        <p class="location-address">
+                            <!-- <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg> -->
+                            <span>{{ fam.mother }}</span>
+                        </p>
+                        {% if fam.sister %}
+                        <p class="location-address">
+                            <!-- <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg> -->
+                            <span>{{ fam.sister }}</span>
+                        {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ================================================================= -->
+<!-- SECTION 3: OUR LOVE STORY                                         -->
 <!-- ================================================================= -->
 <section class="section-container story-section" id="story">
     <div class="section-header">
@@ -282,7 +354,7 @@
             </div>
 
             <!-- Chapter Media/Image Frame -->
-            <div class="timeline-media">
+            <div class="timeline-media timeline-media-size">
                 <div class="card-gold-trim"></div>
                 <img src="{% static chapter.image|default:'images/hero-bg.png' %}" alt="{{ chapter.title }}" class="timeline-image" loading="lazy">
             </div>
@@ -442,15 +514,6 @@
         <div class="footer-bottom-row">
             <p class="copyright">&copy; 2027 {{ couple.partner_two }} &amp; {{ couple.partner_one }}. Crafted with love.
             </p>
-            <div class="footer-auth-link">
-                <a href="{% url 'login' %}" class="portal-link">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                    </svg>
-                    <span>Couple &amp; Planner Portal Login</span>
-                </a>
-            </div>
         </div>
     </div>
 </footer>

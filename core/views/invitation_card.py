@@ -35,13 +35,13 @@ def invitation_card_view(request):
             "church_maps_url": "https://maps.google.com/?q=St+Marys+Forane+Church+Puthenchira",
             "reception_title": "Reception",
             "reception_hall": "La Mirage, Koratty",
-            "reception_place": "(12 noon onwards)",
+            "reception_place": "(11:00 AM onwards)",
             "reception_maps_url": "https://maps.google.com/?q=Jubilee+Hall+Puthenchira",
         },
         "marriage": {
             "line1": "Marriage will be solemnized at",
             "line2": "St John the Baptist Church, Palarivattom, Ernakulam",
-            "line3": "on Sunday 24th January 2027 at 3.30 pm",
+            "line3": "on Sunday 24th January 2027 at 3:30 PM",
         },
         "sharing": {
             "heading": "Sharing the Happiness:",

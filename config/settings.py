@@ -13,8 +13,6 @@ ALLOWED_HOSTS = env.list(
     default=[""],
 )
 
-AUTH_USER_MODEL = "users.User"
-
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 STATIC_URL = "/static/"
@@ -29,14 +27,13 @@ MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 WSGI_APPLICATION = "core.wsgi.application"
 
 INSTALLED_APPS = [
-    "users",
-    "invitees",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django_distill",
 ]
 
 MIDDLEWARE = [
@@ -94,10 +91,6 @@ USE_TZ = True
 
 TIME_ZONE = "UTC"
 DEBUG = True
-
-LOGIN_REDIRECT_URL = "/invitees/"
-LOGOUT_REDIRECT_URL = "/login/"
-LOGIN_URL = "/login/"
 
 if "RENDER_EXTERNAL_HOSTNAME" in os.environ:
     ALLOWED_HOSTS.append(os.environ["RENDER_EXTERNAL_HOSTNAME"])
