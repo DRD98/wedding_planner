@@ -7,8 +7,8 @@ def landing_page(request):
     """Render the public digital wedding invitation landing page."""
     context = {
         "couple": {
-            "partner_one": "Alexius",
-            "partner_two": "Divya",
+            "partner_one": "Divya",
+            "partner_two": "Alexius",
             "partner_one_full": "Alexius Varghese Bennette",
             "partner_two_full": "Divya Rose Davis",
             "monogram": "D & A",
@@ -92,10 +92,10 @@ def landing_page(request):
                 "date": "Sunday, January 24, 2027",
                 "church": {
                     "role": "Holy Matrimony Service",
-                    "name": "St. Francis Xavier's Roman Catholic Church",
-                    "time": "4:00 PM",
-                    "address": "Kathrikadavu, Kaloor 682017",
-                    "google_maps_url": "https://maps.app.goo.gl/YrTGNepFspPGxyuq5",
+                    "name": "St John the Baptist Church",
+                    "time": "3:30 PM",
+                    "address": "Chakkalakkal, Palarivattom 682025",
+                    "google_maps_url": "https://maps.app.goo.gl/acUYaXXnCNk6HX8h7",
                 },
                 "hall": {
                     "role": "Grand Dinner Reception",
@@ -106,5 +106,22 @@ def landing_page(request):
                 },
             },
         ],
+        "families": [
+            {
+                "badge": "Bride's Family",
+                "mother": "Daisy Davis",
+                "father": "Mavely Anthappan Davis",
+                "sister": "Diya Mary Davis",
+                "image": "images/divya_fam.png",
+                "fam_name": "The Mavely Family",
+            },
+            {
+                "badge": "Groom's Family",
+                "mother": "Victoria Carol M J",
+                "father": "Joseph Benette C V",
+                "image": "images/alexi_fam.png",
+                "fam_name": "The Cocheril Family",
+            }
+        ]
     }
     return render(request, "landing/index.html", context)

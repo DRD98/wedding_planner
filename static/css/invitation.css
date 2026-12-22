@@ -260,46 +260,11 @@ body.invitation-body::before {
     width: 100%;
 }
 
-/* Header Actions & Login Button */
+/* Header Actions */
 .header-actions {
     display: flex;
     align-items: center;
     gap: 1rem;
-}
-
-.btn-login {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.55rem 1.35rem;
-    background: var(--maroon-gradient);
-    color: var(--color-champagne);
-    font-family: var(--font-sans);
-    font-size: 0.84rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-decoration: none;
-    border-radius: var(--radius-full);
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-    transition: var(--transition-bounce);
-    border: 1px solid rgba(247, 231, 206, 0.35);
-}
-
-.btn-login:hover {
-    background: var(--maroon-gradient-hover);
-    box-shadow: var(--shadow-maroon-hover);
-    color: #FFFFFF;
-    border-color: var(--color-champagne);
-    transform: translateY(-2px);
-}
-
-.btn-login .login-icon {
-    stroke: currentColor;
-    transition: transform 0.3s ease;
-}
-
-.btn-login:hover .login-icon {
-    transform: translateX(2px);
 }
 
 /* Mobile Toggle Hamburger */
@@ -397,13 +362,6 @@ body.invitation-body::before {
 
 .mobile-link:hover {
     color: var(--color-maroon);
-}
-
-.mobile-login-btn {
-    width: 100%;
-    justify-content: center;
-    padding: 0.8rem;
-    font-size: 0.95rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -1412,8 +1370,7 @@ body.invitation-body::before {
 /* Keepsake Story Image Frame */
 .timeline-media {
     position: relative;
-    width: calc(50% - 62px);
-    height: 190px;
+    /* opacity: 0.7; */
     background: linear-gradient(145deg, #FFFFFF 0%, #FCF8F2 100%);
     border: 1px solid rgba(197, 160, 89, 0.3);
     border-radius: var(--radius-md);
@@ -1425,16 +1382,32 @@ body.invitation-body::before {
     overflow: hidden;
 }
 
+.timeline-media-size {
+    width: calc(50% - 62px);
+    height: 190px;
+}
+
+.family-media {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+}
+
+.family-media .timeline-image {
+    object-position: center 20%;
+}
+
 .timeline-card-wrapper:hover .timeline-media {
     box-shadow:
         0 18px 40px -10px rgba(69, 13, 21, 0.12),
         0 4px 16px rgba(197, 160, 89, 0.18);
     border-color: rgba(197, 160, 89, 0.6);
+    opacity: 1;
 }
 
 .timeline-image {
     width: 100%;
     height: 100%;
+    opacity: 0.7;
     object-fit: cover;
     object-position: center;
     display: block;
@@ -1443,6 +1416,7 @@ body.invitation-body::before {
 
 .timeline-card-wrapper:hover .timeline-image {
     transform: scale(1.04);
+    opacity: 1;
 }
 
 /* Card Hover Elevation */
@@ -1625,7 +1599,7 @@ body.invitation-body::before {
         order: 1 !important;
     }
 
-    .timeline-media {
+    .timeline-media-size {
         width: calc(100% - 90px);
         margin-left: auto !important;
         margin-right: 0 !important;
@@ -1696,7 +1670,7 @@ body.invitation-body::before {
         border-radius: var(--radius-sm);
     }
 
-    .timeline-media {
+    .timeline-media-size {
         width: calc(100% - 68px);
         height: 170px;
         border-radius: var(--radius-sm);
@@ -1778,6 +1752,10 @@ body.invitation-body::before {
     transform: translateY(-3px);
 }
 
+.event-venue-card:hover .timeline-image {
+    opacity: 1;
+}
+
 .event-card-header {
     border-bottom: 1px solid rgba(104, 26, 36, 0.15);
     padding-bottom: 1.5rem;
@@ -1795,7 +1773,7 @@ body.invitation-body::before {
     background: var(--color-bg-champagne);
     padding: 0.3rem 0.85rem;
     border-radius: var(--radius-full);
-    margin-bottom: 0.6rem;
+    margin-bottom: 1.1rem;
 }
 
 .event-card-title {
@@ -2006,28 +1984,12 @@ body.invitation-body::before {
 }
 
 .footer-bottom-row {
-    display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 1rem;
     font-size: 0.85rem;
     color: var(--color-text-muted);
-}
-
-.portal-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    text-decoration: none;
-    color: var(--color-maroon);
-    font-weight: 600;
-    transition: var(--transition-smooth);
-}
-
-.portal-link:hover {
-    color: var(--color-maroon-light);
-    text-decoration: underline;
 }
 
 /* --------------------------------------------------------------------------
@@ -2068,169 +2030,7 @@ body.invitation-body::before {
 }
 
 /* --------------------------------------------------------------------------
-   14. Login Portal Page Styles
-   -------------------------------------------------------------------------- */
-.login-wrapper {
-    min-height: calc(100vh - 120px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 3rem 1.5rem;
-}
-
-.login-card-container {
-    width: 100%;
-    max-width: 460px;
-    position: relative;
-}
-
-.login-card {
-    text-align: center;
-    padding: 3rem 2.5rem;
-}
-
-.login-heading {
-    font-family: var(--font-serif-heading);
-    font-size: 1.85rem;
-    font-weight: 600;
-    color: var(--color-text-title);
-    margin-bottom: 0.5rem;
-}
-
-.login-subtext {
-    font-size: 0.92rem;
-    color: var(--color-text-muted);
-    margin-bottom: 2rem;
-}
-
-.alert-box {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.85rem 1rem;
-    border-radius: var(--radius-sm);
-    font-size: 0.88rem;
-    margin-bottom: 1.5rem;
-    text-align: left;
-}
-
-.alert-error {
-    background: #FFF2F2;
-    color: #C53030;
-    border: 1px solid #FEB2B2;
-}
-
-.login-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    text-align: left;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-}
-
-.form-label {
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-text-body);
-}
-
-.form-input {
-    width: 100%;
-    padding: 0.8rem 1rem;
-    font-family: var(--font-sans);
-    font-size: 0.95rem;
-    border: 1px solid var(--color-maroon-border);
-    border-radius: var(--radius-sm);
-    background: #FFFFFF;
-    color: var(--color-text-title);
-    transition: var(--transition-smooth);
-}
-
-.form-input:focus {
-    outline: none;
-    border-color: var(--color-maroon);
-    box-shadow: 0 0 0 3px rgba(104, 26, 36, 0.15);
-}
-
-.password-input-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 100%;
-}
-
-.password-input-wrapper .form-input {
-    padding-right: 2.75rem;
-}
-
-.password-toggle-btn {
-    position: absolute;
-    right: 0.75rem;
-    top: 50%;
-    transform: translateY(-50%);
-    background: transparent;
-    border: none;
-    padding: 0.35rem;
-    cursor: pointer;
-    color: var(--color-text-muted);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-sm);
-    transition: color 0.2s ease, background-color 0.2s ease;
-}
-
-.password-toggle-btn:hover {
-    color: var(--color-maroon);
-    background-color: rgba(104, 26, 36, 0.06);
-}
-
-.password-toggle-btn:focus-visible {
-    outline: 2px solid var(--color-maroon);
-    outline-offset: 1px;
-}
-
-.password-toggle-btn .eye-icon {
-    display: block;
-    pointer-events: none;
-}
-
-.btn-block {
-    width: 100%;
-    padding: 0.85rem;
-    font-size: 0.95rem;
-}
-
-.login-footer-links {
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--color-maroon-border);
-}
-
-.back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    text-decoration: none;
-    color: var(--color-maroon);
-    font-size: 0.88rem;
-    font-weight: 600;
-    transition: var(--transition-smooth);
-}
-
-.back-link:hover {
-    color: var(--color-maroon-light);
-}
-
-/* --------------------------------------------------------------------------
-   15. Responsive Media Queries
+   14. Responsive Media Queries
    -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
     .desktop-nav {
